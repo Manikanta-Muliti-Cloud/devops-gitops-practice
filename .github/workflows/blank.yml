@@ -1,5 +1,5 @@
 
-name: My First GitHub Actions
+name: Understanding Multiple Jobs
 
 on:
   push:
@@ -7,16 +7,23 @@ on:
       - main
 
 jobs:
-  first-job:
+  code-check:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Welcome Message
-        run: echo "Hello! My first GitHub Actions pipeline"
+      - name: Check Git Version
+        run: git --version
 
       - name: Check Linux Version
         run: uname -a
 
-      - name: Check Current Directory
-        run: pwd
+  application-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check Node Version
+        run: node --version
+
+      - name: Check NPM Version
+        run: npm --version
 
