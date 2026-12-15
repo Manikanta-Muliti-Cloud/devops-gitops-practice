@@ -12,7 +12,7 @@ jobs:
 
     steps:
       - name: Check Git Version
-        run: git --version
+        run: git-invalid --version
 
       - name: Check Linux Version
         run: uname -a
