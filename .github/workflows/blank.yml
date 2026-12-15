@@ -18,6 +18,7 @@ jobs:
         run: uname -a
 
   application-check:
+    needs: code-check
     runs-on: ubuntu-latest
 
     steps:
