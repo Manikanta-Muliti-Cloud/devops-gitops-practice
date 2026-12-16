@@ -27,12 +27,15 @@ jobs:
 
       - name: Check NPM Version
         run: npm --version
-        
+
   build-check:
     needs: application-check
     runs-on: ubuntu-latest
 
     steps:
-      - name: Build Stage Message
-        run: echo "Application build stage started"
+    - name: Checkout source code
+      uses: actions/checkout@v4
+
+    - name: Build Stage Message
+      run: echo "Application build stage started"
 
