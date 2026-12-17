@@ -33,9 +33,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout source code
-      uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
 
-    - name: Build Stage Message
-      run: echo "Application build stage started"
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Run Application Tests
+        run: npm test
 
