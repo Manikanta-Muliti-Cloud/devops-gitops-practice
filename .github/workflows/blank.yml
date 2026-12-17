@@ -86,4 +86,13 @@ jobs:
           ls -la downloaded-build
           cat downloaded-build/info.txt
 
+  failure-report:
+    needs: application-check
+    if: always()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pipeline Status Report
+        run: echo "Pipeline execution completed. Check previous job results."
+
 
