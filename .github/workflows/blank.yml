@@ -8,7 +8,7 @@ on:
 
 jobs:
   code-check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latMest
 
     steps:
       - name: Check Git Version
