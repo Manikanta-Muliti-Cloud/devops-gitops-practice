@@ -55,19 +55,19 @@ jobs:
   # 5. Run tests
     - name: Run Application Tests
       run: npm test
-
-    - name: Generate Package Lock
-      run: npm install --package-lock-only
       
     - name: Create Build Artifact
       run: |
-        mkdir -p build
-        echo "DevOps Build" > build/info.txt
+          mkdir -p build
+          echo "DevOps Build" > build/info.txt
 
     - name: Upload Build Artifact
       uses: actions/upload-artifact@v4
       with:
           name: application-build
           path: build/
+
+    - name: Generate Package Lock
+      run: npm install --package-lock-only
 
 
