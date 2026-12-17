@@ -33,14 +33,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
+  # 1. Download repository files
+    - name: Checkout source code
+      uses: actions/checkout@v4
+  
+  # 2. Verify files
+    - name: List Repository Files
+      run: ls -la
 
-      - name: Install Dependencies
-        run: npm install
+  # 3. Install Node.js
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
 
-      - name: Run Application Tests
-        run: npm test
+  # 4. Install dependencies
+    - name: Install Dependencies
+      run: npm install
+
+  # 5. Run tests
+    - name: Run Application Tests
+      run: npm test
+
 
