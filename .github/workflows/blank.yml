@@ -23,7 +23,7 @@ jobs:
 
     steps:
       - name: Check Node Version
-        run: node-invalid --version
+        run: node --version
 
       - name: Check NPM Version
         run: npm --version
