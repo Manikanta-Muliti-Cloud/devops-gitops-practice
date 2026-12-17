@@ -69,5 +69,21 @@ jobs:
 
     - name: Generate Package Lock
       run: npm install --package-lock-only
+      
+  download-check:
+    needs: build-check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download Build Artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: application-build
+          path: downloaded-build/
+
+      - name: Verify Downloaded Artifact
+        run: |
+          ls -la downloaded-build
+          cat downloaded-build/info.txt
 
 
