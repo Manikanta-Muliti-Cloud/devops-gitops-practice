@@ -55,4 +55,7 @@ jobs:
     - name: Run Application Tests
       run: npm test
 
+    - name: Generate Package Lock
+      run: npm install --package-lock-only
+
 
