@@ -28,6 +28,18 @@ jobs:
       - name: Check NPM Version
         run: npm --version
 
+      - name: Success Condition
+        if: success()
+        run: echo "Application checks succeeded"
+
+      - name: Failure Condition
+        if: failure()
+        run: echo "Application checks failed"
+
+      - name: Always Condition
+        if: always()
+        run: echo "This step always executes"  
+
   build-check:
     needs: application-check
     runs-on: ubuntu-latest
