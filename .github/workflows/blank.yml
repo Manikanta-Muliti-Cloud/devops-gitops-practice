@@ -82,7 +82,7 @@ jobs:
 
   # 4. Install dependencies
     - name: Install Dependencies
-      run: npm install
+      run: npm ci
 
   # 5. Run tests
     - name: Run Application Tests
@@ -98,9 +98,6 @@ jobs:
       with:
           name: application-build
           path: build/
-
-    - name: Generate Package Lock
-      run: npm install --package-lock-only
       
   download-check:
     needs: build-check
