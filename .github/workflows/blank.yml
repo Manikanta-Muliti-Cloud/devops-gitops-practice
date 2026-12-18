@@ -36,6 +36,17 @@ jobs:
         run: |
           echo "Environment: $APP_ENV"
           echo "Port: $APP_PORT"
+          
+      - name: Verify GitHub Secret
+        env:
+          TRAINING_SECRET: ${{ secrets.TRAINING_SECRET }}
+        run: |
+          if [ -n "$TRAINING_SECRET" ]; then
+            echo "Secret is configured"
+          else
+            echo "Secret is missing"
+            exit 1
+          fi
 
       - name: Success Condition
         if: success()
