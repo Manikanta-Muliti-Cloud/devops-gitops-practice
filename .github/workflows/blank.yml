@@ -16,10 +16,14 @@ jobs:
 
       - name: Check Linux Version
         run: uname -a
-
+        
   application-check:
     needs: code-check
     runs-on: ubuntu-latest
+
+    env:
+      APP_ENV: staging
+      APP_PORT: 3000
 
     steps:
       - name: Check Node Version
@@ -27,6 +31,11 @@ jobs:
 
       - name: Check NPM Version
         run: npm --version
+
+      - name: Display Application Configuration
+        run: |
+          echo "Environment: $APP_ENV"
+          echo "Port: $APP_PORT"
 
       - name: Success Condition
         if: success()
@@ -38,7 +47,7 @@ jobs:
 
       - name: Always Condition
         if: always()
-        run: echo "This step always executes"  
+        run: echo "This step always executes" 
 
   build-check:
     needs: application-check
