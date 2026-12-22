@@ -21,6 +21,11 @@ jobs:
 
       - name: Check Linux Version
         run: uname -a
+      - name: Display GitHub Information
+        run: |
+          echo "Repository: ${{ github.repository }}"
+          echo "Branch: ${{ github.ref_name }}"
+          echo "Event: ${{ github.event_name }}"
         
   application-check:
     needs: code-check
